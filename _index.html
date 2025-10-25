@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Strategy to Execution: End-to-End Campaigns for Health & Wellness Brands</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 25px;
+            animation: fadeInUp 1s ease;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 35px;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s backwards;
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #1e3a8a;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1s ease 0.4s backwards;
+            font-size: 18px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 70px 0;
+            background: #f8f9fa;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: #333;
+            font-weight: 700;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 17px;
+            color: #666;
+            margin-bottom: 50px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        .service-card {
+            background: white;
+            padding: 28px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 4px solid #3b82f6;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.12);
+        }
+        
+        .service-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+        
+        .service-card h3 {
+            font-size: 19px;
+            margin-bottom: 15px;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .service-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .service-card li {
+            color: #555;
+            margin-bottom: 10px;
+            padding-left: 22px;
+            position: relative;
+            line-height: 1.5;
+            font-size: 15px;
+        }
+        
+        .service-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        /* Why Me Section */
+        .why-me {
+            padding: 70px 0;
+            background: white;
+        }
+        
+        .why-me-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .why-me h2 {
+            font-size: 36px;
+            margin-bottom: 40px;
+            color: #333;
+            text-align: center;
+            font-weight: 700;
+        }
+        
+        .why-card {
+            background: #f8f9fa;
+            padding: 28px 32px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid #3b82f6;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .why-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .why-card p {
+            color: #444;
+            font-size: 17px;
+            line-height: 1.7;
+            margin: 0;
+        }
+        
+        .why-icon {
+            display: inline-block;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 45px;
+            color: white;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        
+        /* How It Works Section */
+        .how-it-works {
+            padding: 70px 0;
+            background: #f8f9fa;
+        }
+        
+        .how-it-works h2 {
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #333;
+            text-align: center;
+            font-weight: 700;
+        }
+        
+        .steps-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            gap: 25px;
+        }
+        
+        .step {
+            background: white;
+            padding: 30px 35px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .step:hover {
+            transform: translateX(5px);
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        
+        .step-content p {
+            color: #444;
+            font-size: 17px;
+            line-height: 1.7;
+            margin: 0;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .contact h2 {
+            font-size: 34px;
+            margin-bottom: 20px;
+            line-height: 1.3;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .contact p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        .contact-button {
+            display: inline-block;
+            background: white;
+            color: #1e3a8a;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        
+        .contact-button:hover {
+            transform: scale(1.05);
+        }
+        
+        .email-link {
+            display: block;
+            color: white;
+            font-size: 18px;
+            margin-top: 15px;
+            text-decoration: none;
+            opacity: 0.95;
+        }
+        
+        .email-link:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 24px;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: #3b82f6;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                gap: 15px;
+                font-size: 14px;
+            }
+            
+            .logo {
+                font-size: 16px;
+            }
+            
+            .why-card p, .step-content p {
+                font-size: 16px;
+            }
+            
+            .step {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Ainur Mukhanbetzhanova</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#why">Why Me</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>From Strategy to Execution: End-to-End Campaigns for Health & Wellness Brands</h1>
+            <p>Before working with wellness brands, I spent years helping individuals transform their health. That experience taught me more about human behavior than any marketing textbook. Today, I use that knowledge — combined with my background in functional nutrition and communications — to craft campaigns that speak to both logic and emotion.</p>
+            <a href="#contact" class="cta-button">Let's Connect</a>
+        </div>
+    </section>
+    
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">What I Offer</h2>
+            <p class="section-subtitle">A complete campaign management system that handles everything from strategy to reporting</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-number">1</div>
+                    <h3>Campaign Planning & Setup</h3>
+                    <ul>
+                        <li>Define goals, audiences & deliverables</li>
+                        <li>Influencer research & shortlist (health/wellness niche)</li>
+                        <li>Build timeline & campaign roadmap</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-number">2</div>
+                    <h3>Influencer Outreach & Relationship Management</h3>
+                    <ul>
+                        <li>Outreach, onboarding & briefing of creators</li>
+                        <li>Manage contracts, content guidelines & deliverables</li>
+                        <li>Serve as main liaison between brand & influencers</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-number">3</div>
+                    <h3>Content & Asset Coordination</h3>
+                    <ul>
+                        <li>Guide UGC, Reels, Stories & Carousels</li>
+                        <li>Ensure posts comply with brand voice, link/tag guidelines</li>
+                        <li>Collect assets, schedule posts and verify delivery</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-number">4</div>
+                    <h3>Launch & Monitoring</h3>
+                    <ul>
+                        <li>Track live posts, performance & compliance</li>
+                        <li>Monitor reach, engagement and campaign KPIs</li>
+                        <li>Provide team updates and flag issues proactively</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-number">5</div>
+                    <h3>Reporting & Optimisation</h3>
+                    <ul>
+                        <li>Deliver final campaign report (what worked / what next)</li>
+                        <li>Recommend optimisations & next-step actions</li>
+                        <li>Archive content + insights for reuse</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="why" class="why-me">
+        <div class="container">
+            <div class="why-me-content">
+                <h2>Why Me</h2>
+                
+                <div class="why-card">
+                    <div class="why-icon"><i class="fas fa-intersection"></i></div>
+                    <p>I work at the intersection of health/wellness communications, content marketing and influencer/UGC operations — meaning I know the niche, the language and the deliverables.</p>
+                </div>
+                
+                <div class="why-card">
+                    <div class="why-icon"><i class="fas fa-chart-line"></i></div>
+                    <p>Your campaign doesn't just get launched — it's managed, optimised and wrapped up with insights.</p>
+                </div>
+                
+                <div class="why-card">
+                    <div class="why-icon"><i class="fas fa-lightbulb"></i></div>
+                    <p>I build the strategy, craft the story, and manage the system that brings it to life.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="how" class="how-it-works">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <p>We schedule a quick call: I learn your brand, goals, timeline.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <p>I send you a campaign blueprint & cost estimate.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <p>On approval — I start the operational build: influencer database, brief, content calendar.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <p>We launch → I monitor → you scale.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Ready to launch a campaign that moves beyond "nice posts" and drives measurable impact?</h2>
+            <p>Let's connect — I'll send a customized blueprint for your next campaign within 48 hours.</p>
+            <a href="mailto:ainur.mukhanbetzhanova@outlook.com" class="contact-button">Get In Touch</a>
+            <a href="mailto:ainur.mukhanbetzhanova@outlook.com" class="email-link">ainur.mukhanbetzhanova@outlook.com</a>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p>© 2025 Ainur Mukhanbetzhanova. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
